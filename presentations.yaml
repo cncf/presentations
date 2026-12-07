@@ -1,3 +1,35 @@
+- name:  Application-driven infrastructure with Crossplane 
+  description: |
+    Crossplane allows users to extend their Kubernetes clusters using CRDs. The CRDs map any infrastructure or managed service, ensuring that the creation process for the users is as simple as the Kubernetes resources creation. Using a collection of YAML manifests, the development teams can assemble the needed cloud services for their applications removing this duty from the operation teams: this is "shift left" at its best. All this powerfulness comes with a cost in terms of security, governance, cognitive load and maintenance. In this talk we'll discuss strategies and techniques to better map the complexity of this infrastructure.
+  video: https://www.youtube.com/watch?v=zkEL6UnopUQ 
+  slides: https://www.slideshare.net/sparkfabrik/kcd-italy-2022-application-driven-infrastructure-with-crossplane
+  date: 2023-02-01
+  presenters:
+    - name: Daniele Monti
+      github: Monska85
+  event:
+    name: KCD Italy 2022
+    url: https://community.cncf.io/kcd-italy/
+  language: EN
+  projects:
+    - Crossplane
+- name:  Secure Software Supply chain for OCI Artifacts on Kubernetes
+  description: |
+    In this talk we will talk about how to ensure the security and quality of the software we deploy on Kubernetes using open-source tools like Sigstore, Kyverno and Syft/Grype. We will explain what a secure supply chain is, why it is important and how to implement it with these tools. We will also show you how to generate and verify SBOMs (Software Bill of Materials) of your OCI (Open Container Initiative) artifacts. And finally, we will show you some practical examples of how to use these technologies in action. We hope you enjoy it and find it useful!
+  video: https://youtu.be/uHotwi6myog
+  slides: https://www.slideshare.net/slideshows/kcd-italy-2023-secure-software-supply-chain-for-oci-artifact-on-kubernetes/265503999
+  date: 2023-08-01
+  presenters:
+    - name: Paolo Mainardi
+      github: paolomainardi
+    - name: Andrea Panisson
+      github: panisson
+  event:
+    name: KCD Italy 2023
+    url: https://community.cncf.io/kcd-italy/
+  language: EN
+  projects:
+    - Crossplane
 - name: Observability for You and Me with OpenTelemetry
   description: |
     Are you interested in dipping your toes in the cloud native observability waters, but as an engineer you are not sure where to get started with tracing your microservices and applications on Kubernetes? Then this is the session for you, where we take you on your first steps in an active open-source project that offers a buffet of opportunities for getting started with telemetry data. The project, openTelemetry (OTEL), is where we start with de-mystifying key concepts and terms such as observability, telemetry, instrumentation to lay a foundation. Then we’ll explore the OTEL community and how to become not only an end-user, but possibly a contributor.We will wrap up with an overview of the components in this project, such as the Collector, the OTEL protocol (OTLP), its APIs, and its SDKs. Attendees will leave with an understanding of key observability concepts in distributed tracing!
@@ -19,7 +51,7 @@
   description: |
     From monoliths to microservices, VMs to containers, the way we run and deploy our applications today has evolved over the years. Hence the way we safeguard our applications should also evolve. In this talk, I'll talk about how securing infrastructure has evolved and moved away from traditional perimeter-based security to robust and agile zero trust. Will introduce Zero Trust and its principles and touch upon the differences between the various security options to secure your Kubernetes clusters. We will then look at how Paralus can help secure access to your Kubernetes clusters with a quick hands-on demo.
   video: https://www.youtube.com/watch?v=RCQJq966sK8
-  slides: https://docs.google.com/presentation/d/1e_JHiT63eLlovl0rWSu2mduGO8YpjjnAzK_dPTWwcoM/edit#slide=id.p
+  slides: https://web.archive.org/web/20241005104703id_/https://docs.google.com/presentation/d/1e_JHiT63eLlovl0rWSu2mduGO8YpjjnAzK_dPTWwcoM/edit
   date: 2023-02-20
   presenters:
     - name: Atulpriya Sharma
@@ -36,7 +68,7 @@
   description: |
     Multiple microservices, complex architecture, and recurring performance issues. This lack of visibility hampers a team's ability to troubleshoot effectively, leading to prolonged downtime & frustrated customers. But what if there was a way to unravel the mystery of your service mesh and ensure it's always performing at its best? In this talk, we'll shed some light on service mesh observability and reliability. We'll then see how advanced technologies like Chaos Engineering can help make our service mesh more reliable. To showcase how this would work, we'll have a demo of using Litmus Chaos along with Kiali to observe our service mesh and in turn, take preventive measures to make it more reliable. So, don't let your service mesh be a mystery any longer - attend the talk and learn how to make it more observable and reliable than ever before!
   video: https://youtu.be/fB-cFVM3XeU?si=QQmyR7fAXSg1291V
-  slides: https://docs.google.com/presentation/d/1zcDMjkvo-AQ0-2d49pRY_EzSpCtm7lpADh6oosV-XZk/edit#slide=id.g35f391192_00
+  slides: https://web.archive.org/web/20241005104823id_/https://docs.google.com/presentation/d/1zcDMjkvo-AQ0-2d49pRY_EzSpCtm7lpADh6oosV-XZk/edit
   date: 2023-08-21
   presenters:
     - name: Atulpriya Sharma
@@ -51,7 +83,7 @@
   description: |
     This presentation aims to explore the evolving surrounding of gRPC services intercommunication in the context of containers and inside service mesh. It will delve in the history and intricacies of securing communication, authentication, authorization and accounting within a modern distributed system architecture. This talk also emphasize the current crucial role of Istio in enhancing the security posture of gRPC services east-west traffic compared with older approaches, that includes default encryption, identity and access management, and secure service-to-service communication on service mesh without the complexity of sidecars usage.
   video: https://www.youtube.com/watch?v=CdwRy-SwAZI
-  slides: https://docs.google.com/presentation/d/1uXMaTdL12xc1IVAuy66w11D6RQKlj2bo/edit#slide=id.p1
+  slides: https://hosted-files.sched.co/istiocon2023/e0/%5Bistiocon%5Dgrpc-securit-istio.pptx
   date: 2022-10-04
   presenters:
     - name: Amim Knabben
@@ -105,7 +137,7 @@
   slides: https://docs.google.com/presentation/d/1d197JIb_yx2B0057gS-C3o2OLXWVZ3eIVoOeLLbt57Y/edit#slide=id.gd0e8356533_0_0
   date: 2023-04-22
   presenters:
-    - name: Lori Larusso
+    - name: Lori Lorusso
       github: LoriLorusso
   event:
     name: KCD Israel 2023
@@ -268,4 +300,85 @@
   language: ES
   tags:
     - Ambassador soon-to-be
- 
+- name: "Introduction to Strimzi: Apache Kafka on Kubernetes"
+  description: |
+    Strimzi is a CNCF project focusing on running Apache Kafka on Kubernetes. Apache Kafka has emerged as a leading platform for building real-time data pipelines. 
+    It provides support for high-throughput/low-latency messaging, as well as sophisticated development options that cover all the stages of a distributed data streaming pipeline, from ingestion to processing. 
+    But running it on Kubernetes can be complex and tedious. This talk will introduce you to Strimzi - an operator which makes it easy to run Apache Kafka on Kubernetes. 
+    It addresses the whole lifecycle from creating, managing, and monitoring Kafka clusters to managing topics or users. 
+    This session will go through the main challenges of running Apache Kafka on Kubernetes, explain how they are solved by Strimzi and show a live demo.
+  video: https://www.youtube.com/watch?v=GSh9aHvdZco
+  slides: https://presentations.cncf.io/wp-content/uploads/2024/06/2020-09-05-KubeCon-EU-2020-Introduction-to-Strimzi_-Apache-Kafka-on-Kubernetes.pdf
+  date: 2020-08-19
+  presenters:
+    - name: Paolo Patierno
+      github: ppatierno
+    - name: Jakub Scholz
+      github: scholzj
+  event:
+    name: KubeCon + CloudNativeCon Europe 2020
+  language: EN
+  projects:
+    - Strimzi
+  tags:
+    - Project Maintainer
+    - Ambdassador
+- name: "Pipelines in cloud-native ecosystem, GitOps and beyond"
+  description: |
+    The CI/CD process has become an essential part of modern software development, particularly in the context of cloud-native applications.
+    This talk takes you on a journey through the CI/CD pipelines via Gitlab-ci, GitHub Actions, ArgoCD and taking a look at Tekton concepts.
+  slides: https://docs.google.com/presentation/d/1W-KCJCe_GjIovoHv9uel5HGo9MGRIZFi
+  date: 2024-05-17
+  presenters:
+    - name: Samir Romdhani
+      github: romdhanisam
+  event:
+    name: Cloud Native Tunisia https://community.cncf.io/tunisia
+    url: https://community.cncf.io/events/details/cncf-tunisia-presents-pipelines-in-cloud-native-ecosystem-gitops-and-beyond/
+  language: EN, ar-TN
+  projects:
+    - Kubernetes
+    - Argo
+  tags:
+    - Ambassador soon-to-be
+- name: "Simplifying Apache Kafka on Kubernetes with Strimzi"
+  description: |
+    When it comes to data streaming platforms for modern event driven architectures, Apache Kafka has become the most popular choice. However managing Kafka clusters on Kubernetes brings its own set of challenges such as upgrades, topics management and scaling. This is where Strimzi shines, it’s a CNCF incubating project that makes running Kafka on Kubernetes seamless.
+    In this talk, we will briefly introduce Strimzi and its key features, exploring how it simplifies not just Day 1 but also Day 2 operations in a Kubernetes native way. We will then deep dive into Strimzi’s recent enhancements such as KRaft migration, auto rebalancing, and tiered storage. Finally, we will give you a sneak peek into what’s next for Strimzi, including exciting upcoming features.
+    Whether you're a beginner or an experienced Kubernetes practitioner, this talk will equip you with the knowledge and tools to leverage Strimzi for Kafka on Kubernetes.
+  video: https://www.youtube.com/watch?v=sLFmnCyZ89M
+  slides: https://github.com/ppatierno/presentations/blob/main/2025/2025-04-01%20Simplifying%20Apache%20Kafka%20on%20Kubernetes%20with%20Strimzi.pdf
+  date: 2025-04-01
+  presenters:
+    - name: Paolo Patierno
+      github: ppatierno
+    - name: Gantigmaa Selenge
+      github: tinaselenge
+  event:
+    name: KubeCon + CloudNativeCon Europe 2025
+  language: EN
+  projects:
+    - Strimzi
+  tags:
+    - Project Maintainer
+    - Ambassador
+- name: "Mastering Kafka workload balancing with Strimzi's Cruise Control integration"
+  description: |
+    Is your organization scaling Apache Kafka on Kubernetes with the need for efficient resource management and automated balancing? Strimzi, an open-source solution for running Kafka on Kubernetes, integrates with Cruise Control to offer advanced workload rebalancing, monitoring, and optimization. 
+    This integration provides you with production-grade automation for workload distribution and resource efficiency, reducing manual intervention and improving resiliency in a cloud-native environment.
+    This session is for Kafka operators, SREs, and DevOps engineers seeking to optimize Kafka on Kubernetes. We’ll cover the setup of Cruise Control, automated rebalancing strategies, and real-world examples demonstrating dynamic traffic scaling, rapid failure recovery, and optimized resource usage. 
+    Attendees will also see a live demo of Cruise Control rebalancing a Kafka cluster to maximize performance and stability.
+  video: https://www.youtube.com/watch?v=T_QQQ1hPFRs
+  slides: https://github.com/ppatierno/presentations/blob/main/2025/2025-03-31%20Mastering%20Kafka%20workload%20balancing%20with%20Strimzi%E2%80%99s%20Cruise%20Control%20integration.pdf
+  date: 2025-03-31
+  presenters:
+    - name: Paolo Patierno
+      github: ppatierno
+  event:
+    name: Data on Kubernetes co-located event at KubeCon + CloudNativeCon Europe 2025
+  language: EN
+  projects:
+    - Strimzi
+  tags:
+    - Project Maintainer
+    - Ambassador

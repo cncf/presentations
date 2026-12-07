@@ -4,12 +4,28 @@ import (
 	"fmt"
 	"os"
 
-	"net/http"
 	"net/url"
 
 	types "github.com/cncf/presentations/pkg/types"
 	"gopkg.in/yaml.v3"
 )
+
+// validateURL checks that a URL is absolute and uses http or https.
+// Verification must not depend on remote availability: historical entries
+// remain valid data even when a third-party host stops serving them.
+func validateURL(raw string) error {
+	u, err := url.Parse(raw)
+	if err != nil {
+		return err
+	}
+	if u.Scheme != "http" && u.Scheme != "https" {
+		return fmt.Errorf("unsupported URL scheme %q", u.Scheme)
+	}
+	if u.Host == "" {
+		return fmt.Errorf("URL has no host")
+	}
+	return nil
+}
 
 func Verify(f string) error {
 	yamlFile, err := os.ReadFile(f)
@@ -38,41 +54,22 @@ func Verify(f string) error {
 		}
 
 		if entry.Slides != "" {
-			if _, err := url.Parse(entry.Slides); err != nil {
+			if err := validateURL(entry.Slides); err != nil {
 				errors = append(errors, fmt.Errorf("invalid slides URL for %s: %v", entry.Name, err))
-			} else {
-				if resp, err := http.Get(entry.Slides); err != nil || resp.StatusCode >= 400 {
-					errors = append(errors, fmt.Errorf("broken slides URL for %s (%s): %v", entry.Name, entry.Slides, err))
-				}
 			}
 		} else {
 			errors = append(errors, fmt.Errorf("slides URL empty for %s", entry.Name))
 		}
 
 		if entry.Video != "" {
-			if _, err := url.Parse(entry.Video); err != nil {
+			if err := validateURL(entry.Video); err != nil {
 				errors = append(errors, fmt.Errorf("invalid video URL for %s: %v", entry.Name, err))
-			} else {
-				// This won't properly check YouTube links because YouTube doesn't 404 with a broken URL... :'(
-				// TODO: Better validate YouTube URLs
-				if resp, err := http.Get(entry.Video); err != nil || resp.StatusCode >= 400 {
-					errors = append(errors, fmt.Errorf("broken video URL for %s (%s):  %v", entry.Name, entry.Video, err))
-				}
 			}
 		}
 
 		for _, repo := range entry.Repos {
-			if resp, err := http.Get(repo); err != nil || resp.StatusCode >= 400 {
-				errors = append(errors, fmt.Errorf("invalid repo URL: %s", repo))
-			}
-		}
-
-		for _, presenter := range entry.Presenters {
-			if presenter.Github != "" {
-				githubURL := fmt.Sprintf("https://github.com/%s", presenter.Github)
-				if resp, err := http.Get(githubURL); err != nil || resp.StatusCode >= 400 {
-					errors = append(errors, fmt.Errorf("invalid GitHub user: %s", presenter.Github))
-				}
+			if err := validateURL(repo); err != nil {
+				errors = append(errors, fmt.Errorf("invalid repo URL %s: %v", repo, err))
 			}
 		}
 	}
